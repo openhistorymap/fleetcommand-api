@@ -90,13 +90,17 @@ WSGI_APPLICATION = 'fleetcommand.wsgi.application'
 # Primary: Turso (libSQL) when TURSO_DATABASE_URL is set; otherwise local SQLite.
 
 if os.environ.get("TURSO_DATABASE_URL"):
+    _turso_options = {"auth_token": os.environ.get("TURSO_AUTH_TOKEN", "")}
+    if os.environ.get("TURSO_SYNC_URL"):
+        _turso_options["sync_url"] = os.environ["TURSO_SYNC_URL"]
+        _turso_options["sync_interval"] = float(
+            os.environ.get("TURSO_SYNC_INTERVAL", "60")
+        )
     DATABASES = {
         "default": {
-            "ENGINE": "libsql.db.backends.libsql",
+            "ENGINE": "fleetcommand.turso",
             "NAME": os.environ["TURSO_DATABASE_URL"],
-            "OPTIONS": {
-                "auth_token": os.environ.get("TURSO_AUTH_TOKEN", ""),
-            },
+            "OPTIONS": _turso_options,
         }
     }
 elif DEBUG:

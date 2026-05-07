@@ -1,5 +1,5 @@
 Django~=6.0.5
-django-libsql
+libsql~=0.1.11
 asgiref~=3.11
 sqlparse~=0.5.5
 typing-extensions~=4.15
