@@ -8,4 +8,5 @@ django-nested-inline~=0.4.6
 django-ninja~=1.6
 django-mcp-server~=0.5.7
 hypercorn~=0.18
+uvicorn[standard]~=0.30
 whitenoise~=6.8

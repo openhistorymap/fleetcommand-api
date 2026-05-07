@@ -18,4 +18,7 @@ RUN SECRET_KEY=build-only DEBUG=1 DJANGO_SETTINGS_MODULE=fleetcommand.settings \
     python manage.py collectstatic --noinput
 
 EXPOSE 80
-CMD ["sh", "-c", "hypercorn fleetcommand.asgi:application -b 0.0.0.0:${PORT} -w ${WEB_CONCURRENCY}"]
+# uvicorn (not hypercorn) so the image runs on sandboxes that block
+# POSIX semaphores (Leapcell, some serverless runtimes). Scale
+# horizontally via instance count, keep workers=1 per instance.
+CMD ["sh", "-c", "uvicorn fleetcommand.asgi:application --host 0.0.0.0 --port ${PORT} --workers 1"]
