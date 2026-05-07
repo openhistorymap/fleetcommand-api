@@ -1,0 +1,35 @@
+.git
+.github
+.gitignore
+.dockerignore
+__pycache__
+*.py[cod]
+*$py.class
+*.egg-info
+.venv
+venv
+env
+
+# Local SQLite — DB lives in Turso
+db.sqlite3
+db.sqlite3-journal
+db_old.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Built artifacts (regenerated in image)
+staticfiles/
+
+# Dev-only seed
+tsm.tsv
+
+# Docs / editor / OS
+*.md
+.vscode
+.idea
+.DS_Store
+
+# Build script & local env
+build.sh
+.env
+.env.*
