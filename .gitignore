@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Local SQLite (source of truth lives in Turso)
+db.sqlite3
+db.sqlite3-journal
+db_old.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Django collected static
+/staticfiles/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

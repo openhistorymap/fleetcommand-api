@@ -1,0 +1,10 @@
+Django~=6.0.5
+django-libsql
+asgiref~=3.11
+sqlparse~=0.5.5
+typing-extensions~=4.15
+django-cors-headers~=4.9
+django-nested-inline~=0.4.6
+django-ninja~=1.6
+django-mcp-server~=0.5.7
+hypercorn~=0.18
